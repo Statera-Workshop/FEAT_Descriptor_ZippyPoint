@@ -10,7 +10,7 @@ Part of the Physical AI Spider Grid (PAI-SG) of the Statera Working Group. **S l
 
 | item | function (Taxonomy) | learning paradigm | evidence_level | S verdict (seed 777) | value (seed 777) | seeds passed |
 |---|---|---|---|---|---|---|
-| ZippyPoint | `representation.feature_embedding` | supervised (synthetic homographies) | from_scratch, S budget | pass | 0.912 | 1 / 1 |
+| ZippyPoint | `representation.feature_embedding` | supervised (synthetic homographies) | from_scratch, S budget | pass | 0.912 | 3 / 3 |
 
 ## Method
 
@@ -29,6 +29,10 @@ Value: MMA@3px of mutual matches of 256 key points.
 | seed | run | value | reference | minimum | loss first 10 % -> last 10 % | S verdict |
 |---|---|---|---|---|---|---|
 | 777 | `fm_zippypoint_v2` | 0.912 | 0.003 | 0.203 | 1.181 -> 0.672 | pass |
+| 778 | `fm_zippypoint_v2_s778` | 0.869 | 0.005 | 0.205 | 1.163 -> 0.654 | pass |
+| 779 | `fm_zippypoint_v2_s779` | 0.898 | 0.005 | 0.205 | 1.154 -> 0.660 | pass |
+
+All 3 finished seeds: mean 0.893, range 0.869 - 0.912 (failed runs included).
 
 ![training loss](curve.png)
 
