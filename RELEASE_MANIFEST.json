@@ -1,0 +1,10 @@
+{
+  "assets": [
+    {
+      "file": "fm_zippypoint_model.pth",
+      "run": "fm_zippypoint",
+      "sha256": "ef9b422dce1b8917badf55d0ce9e279c1147532cd36a82663960192c62a108f9",
+      "mb": 1.6
+    }
+  ]
+}

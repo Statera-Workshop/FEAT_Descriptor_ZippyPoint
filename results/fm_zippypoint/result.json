@@ -1,0 +1,32 @@
+{
+  "model": "fm_zippypoint",
+  "group": "FEAT",
+  "stage": "S-train",
+  "metric": "MMA_3px",
+  "value": 0.043707434087991714,
+  "baseline": 0.028052257373929024,
+  "criteria": {
+    "loss_drop": 0.8,
+    "metric_min": 0.2281
+  },
+  "status": "ok",
+  "reason": "",
+  "start": "2026-12-30 09:43:27",
+  "extra": {
+    "params": 392570,
+    "data": "KITTI Object images, synthetic homographies",
+    "light_reimplementation": true,
+    "seed": 777,
+    "bs": 8,
+    "mutual_matches": 18.040000915527344,
+    "simple_reference": 0.028052257373929024,
+    "train_min": 9.0,
+    "peak_vram_gb": 1.21,
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+  },
+  "first10_loss": 4.8549440519015,
+  "last10_loss": 4.501519312858582,
+  "steps": 6000,
+  "gpu_h": 0.15,
+  "end": "2026-12-30 09:52:26"
+}
