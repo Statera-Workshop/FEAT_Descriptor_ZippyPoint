@@ -1,6 +1,6 @@
 # FEAT_Descriptor_ZippyPoint
 
-**PAI-SG Phase 11 `ZippyPoint` - S-verification FAILED - challengers welcome**
+**PAI-SG Phase 11 `ZippyPoint` - first-pass (S) check passed: it runs and does better than a simple reference on simple data**
 
 > Trained and tested on KITTI Object (CC BY-NC-SA 3.0): **the released weights are for non-commercial use only**; the data are not included.
 
@@ -10,11 +10,11 @@ Part of the Physical AI Spider Grid (PAI-SG) of the Statera Working Group. **S l
 
 | item | function (Taxonomy) | learning paradigm | evidence_level | S verdict (seed 777) | value (seed 777) | seeds passed |
 |---|---|---|---|---|---|---|
-| ZippyPoint | `representation.feature_embedding` | supervised (synthetic homographies) | from_scratch, S budget | fail(not_converging) | 0.044 | 0 / 1 |
+| ZippyPoint | `representation.feature_embedding` | supervised (synthetic homographies) | from_scratch, S budget | pass | 0.912 | 1 / 1 |
 
 ## Method
 
-Binarised convolutions and binary descriptors. Reference: the same matches shuffled; minimum = reference + 0.20.
+Mixed precision: binary convolutions with real-valued shortcuts, real-valued layers where the resolution or width changes (8-bit in the paper), binary descriptors. Reference: the same matches shuffled; minimum = reference + 0.20.
 
 This is a **light re-implementation of the core idea** written for this check (small network, short schedule), not the authors' code and not a reproduction of the paper's numbers.
 
@@ -28,7 +28,7 @@ Value: MMA@3px of mutual matches of 256 key points.
 
 | seed | run | value | reference | minimum | loss first 10 % -> last 10 % | S verdict |
 |---|---|---|---|---|---|---|
-| 777 | `fm_zippypoint` | 0.044 | 0.028 | 0.228 | 4.855 -> 4.502 | fail(not_converging) |
+| 777 | `fm_zippypoint_v2` | 0.912 | 0.003 | 0.203 | 1.181 -> 0.672 | pass |
 
 ![training loss](curve.png)
 
@@ -38,35 +38,35 @@ Value: MMA@3px of mutual matches of 256 key points.
 |---|---|
 | params | 392570 |
 | bs | 8 |
-| mutual_matches | 18.04 |
-| simple_reference | 0.0281 |
-| train_min | 9.0 |
-| peak_vram_gb | 1.21 |
+| mutual_matches | 180.9733 |
+| simple_reference | 0.0035 |
+| train_min | 9.1 |
+| peak_vram_gb | 1.16 |
 
 </details>
 
 Planar synthetic motion only: this says nothing about real viewpoint change, day/night or indoor benchmarks.
 
-## Known failures - challengers welcome
+## Earlier version (kept)
 
-**This method did not pass the S rule here (seed 777).** The failed runs are published as they are:
+First version: an error of this re-implementation, not of ZippyPoint: the binary layers had no real-valued shortcuts and the descriptor was not scaled before binarisation, so the network hardly learned; v2 adds both.
 
-- seed 777 (`fm_zippypoint`): fail(not_converging) - last10/first10=0.927 > 0.8
-
-If you can make it pass on the same data and budget, please open an Issue or a Pull Request with your change and the resulting `results/<run>/` files.
+| seed | run | value | reference | minimum | loss first 10 % -> last 10 % | S verdict |
+|---|---|---|---|---|---|---|
+| 777 | `fm_zippypoint` | 0.044 | 0.028 | 0.228 | 4.855 -> 4.502 | fail(not_converging) |
 
 S rule: completed; mean training loss of the last 10 % of the steps <= 0.8 x the first 10 %; value >= minimum. All limits were fixed before the runs.
 
 ## Weights
 
-Release v1.0: `fm_zippypoint_model.pth` (1.6 MB), SHA-256 `ef9b422dce1b8917badf55d0ce9e279c1147532cd36a82663960192c62a108f9`.
+Release v1.0: `fm_zippypoint_v2_model.pth` (1.6 MB), SHA-256 `7a47a4ad57602be3eb049e963bde37d8172df4467db864f267082b7bdf50aa80`.
 
 ## Reproduce
 
 ```bash
 export P2_ROOT=$PWD/work && mkdir -p $P2_ROOT/datasets   # put the data named above in $P2_ROOT/datasets
 cd code
-P2_SEED=777 python p11_match.py --model zippypoint --name fm_zippypoint
+P2_SEED=777 python p11_match.py --model zippypoint --name fm_zippypoint_v2
 python s_table.py
 ```
 
