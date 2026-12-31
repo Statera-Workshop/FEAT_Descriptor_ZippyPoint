@@ -10,7 +10,7 @@ Part of the Physical AI Spider Grid (PAI-SG) of the Statera Working Group. **S l
 
 | item | function (Taxonomy) | learning paradigm | evidence_level | S verdict (seed 777) | value (seed 777) | seeds passed |
 |---|---|---|---|---|---|---|
-| ZippyPoint | `representation.feature_embedding` | supervised (synthetic homographies) | from_scratch, S budget | pass | 0.912 | 5 / 5 |
+| ZippyPoint | `representation.feature_embedding` | supervised (synthetic homographies) | from_scratch, S budget | pass | 0.912 | 8 / 8 |
 
 ## Method
 
@@ -33,8 +33,11 @@ Value: MMA@3px of mutual matches of 256 key points.
 | 779 | `fm_zippypoint_v2_s779` | 0.898 | 0.005 | 0.205 | 1.154 -> 0.660 | pass |
 | 780 | `fm_zippypoint_v2_s780` | 0.762 | 0.004 | 0.204 | 1.177 -> 0.657 | pass |
 | 781 | `fm_zippypoint_v2_s781` | 0.879 | 0.005 | 0.205 | 1.169 -> 0.664 | pass |
+| 782 | `fm_zippypoint_v2_s782` | 0.816 | 0.005 | 0.205 | 1.169 -> 0.656 | pass |
+| 783 | `fm_zippypoint_v2_s783` | 0.773 | 0.005 | 0.205 | 1.200 -> 0.652 | pass |
+| 784 | `fm_zippypoint_v2_s784` | 0.770 | 0.005 | 0.205 | 1.176 -> 0.652 | pass |
 
-All 5 finished seeds: mean 0.864, range 0.762 - 0.912 (failed runs included).
+All 8 finished seeds: mean 0.835, range 0.762 - 0.912 (failed runs included).
 
 ![training loss](curve.png)
 
